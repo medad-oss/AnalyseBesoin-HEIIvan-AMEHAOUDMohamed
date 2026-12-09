@@ -1,7 +1,7 @@
 # Thermia Terrain — Étape 1.1 : Questions pour l'entretien client
 
-Interlocuteur : Karim Benali, directeur des opérations, Thermia Services
-Objectif : lever les zones floues du message initial avant de maquetter.
+- Interlocuteur : Karim Benali, directeur des opérations, Thermia Services
+- Objectif : lever les zones floues du message initial avant de maquetter.
 
 Légende de priorité : 🔴 bloquante (change l'architecture ou le périmètre) · 🟠 importante · 🟢 de confort
 
@@ -38,7 +38,7 @@ Légende de priorité : 🔴 bloquante (change l'architecture ou le périmètre)
 | # | Question | Pourquoi on la pose | Prio |
 |---|----------|---------------------|------|
 | T1 | Hors ligne : quelles données doivent être disponibles sans réseau (planning du jour seulement, J+1, historique client) ? Quelles actions doivent être possibles ? | Dimensionne le cache local et la file de synchronisation. | 🔴 |
-| T2 | Si un même dossier est modifié hors ligne par le technicien et en même temps par le planificateur, qui gagne ? | Gestion des conflits de synchronisation. | 🔴 |
+| T2 | Si un même dossier est modifié hors ligne par le technicien et en même temps par le planificateur, qui aura la decision finale ? | Gestion des conflits de synchronisation. | 🔴 |
 | T3 | Combien de photos par intervention en moyenne, et quelle qualité attendue ? Y a-t-il une limite de taille ? | Stockage local, compression, durée de synchro. | 🟠 |
 | T4 | « Temps réel » pour les planificateurs : quel délai est acceptable (instantané, 1 min, 5 min) ? Faut-il suivre la position GPS du technicien ? | Évite de sur-dimensionner (WebSocket vs simple envoi du statut). | 🟠 |
 | T5 | La notification « technicien en route » : quel contenu, quel moment (au clic sur « en route » ?), qui est responsable de l'envoi (appli ou back-office) ? | Périmètre : l'envoi est simulé, mais le déclencheur doit être défini. | 🟠 |

@@ -7,8 +7,7 @@ Deux personas suffisent pour couvrir le parc : ils encadrent les âges, les usag
 ## Persona 1 — Daniel, l'expérimenté qui ne veut pas d'un écran de plus
 
 ```
-┌──────────────────────────────────────────────────────────────┐
-│  [ photo non fournie ]                                       │
+┌──────────────────────────────────────────────────────────────                                       │                                                               
 │  DANIEL MARTIN — 54 ans                                      │
 │  Technicien chauffagiste, 22 ans d'ancienneté                │
 │  Thermia Services — agence de Saint-Denis                    │
@@ -40,7 +39,7 @@ Deux personas suffisent pour couvrir le parc : ils encadrent les âges, les usag
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  [ photo non fournie ]                                       │
+│                                                              │             
 │  YANIS BOUAZIZ — 26 ans                                      │
 │  Technicien frigoriste, 3 ans d'ancienneté                   │
 │  Thermia Services — agence de Montreuil                      │
