@@ -1,6 +1,10 @@
-# Thermia Terrain (TT)
+# Thermia Terrain (TH)
 
-Application mobile React Native destinée aux techniciens de Thermia Services, pour remplacer le papier et le téléphone par un suivi numérique des interventions.
+Application mobile React Native destinée aux techniciens de Thermia Services, pour remplacer le papier et le téléphone par un suivi numérique des interventions. 
+
+- --> Le technicien consulte sa journée;--> fait avancer le statut de chaque intervention;--> saisit son compte rendu et ajoute des pièces et des photos;--> fait signer le client (**même sans réseau**);--> puis clôture. 
+
+- Le back-office des planificateurs est simulé par une API.
 
 ## Contexte
 
@@ -44,7 +48,7 @@ Souhaits secondaires
 
 ## Périmètre du MVP
 
-Dans le périmètre
+Dans le périmètre:
 
 - connexion du technicien
 - liste des interventions du jour et fiche détaillée
@@ -53,7 +57,7 @@ Dans le périmètre
 - photos et signature du client
 - mode hors ligne avec synchronisation
 
-Hors périmètre
+Hors du périmètre:
 
 - facturation, gestion des stocks, back-office web, paiement en ligne
 - envoi réel des SMS (appel simulé)
@@ -69,21 +73,25 @@ Hors périmètre
 
 ## Équipe
 
-- #### Mohamed Amehaoud
-- #### Ivan Raphaël Hei
+- Mohamed Amehaoud
+- Imane Aitouhmane
+- Ivan Raphaël Hei
 
 ## Organisation du dépôt
 
-- / **analyse**:  _questions, compte rendu, personas, user stories, règles de gestion_
-- / **maquette**: _wireframes, charte, lien Figma_
-- /**uml**: _sources des diagrammes_
-- /**app**: _code React Native_
-
+```
+README.md                      A LIRE !
+docs/                          étape 1 à étape 3
+├─ analyse/                    étape 1: questions, compte rendu, personas, user stories, règles de gestion
+├─ maquette/                   étape 2: wireframes, charte, lien Figma 
+└─ uml/                        étape 3: sources des diagrammes
+app/                           code React Native
+```
 ## Avancement
-(-)  en cours, (x) terminé, ( ) pas commencée.
+[X] Fait [-] En cours [ ] Pas réalisé
 
-- [x] Étape 1, analyse du besoin (**_en cours_**)
-- [x] Étape 2, maquette (**_en cours_**)
+- [x] Étape 1, analyse du besoin
+- [-] Étape 2, maquette
 - [ ] Étape 3, diagrammes UML
 - [ ] Étape 4, développement
 
