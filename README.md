@@ -91,8 +91,8 @@ app/                           code React Native
 [X] Fait [-] En cours [ ] Pas réalisé
 
 - [x] Étape 1, analyse du besoin
-- [-] Étape 2, maquette
-- [ ] Étape 3, diagrammes UML
+- [X] Étape 2, maquette
+- [-] Étape 3, diagrammes UML
 - [ ] Étape 4, développement
 
 
