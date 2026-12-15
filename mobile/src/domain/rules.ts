@@ -1,5 +1,5 @@
 /**
- * Règles de gestion appliquées côté application — docs/01-analyse/05-regles-de-gestion.md
+ * Règles de gestion appliquées côté application — docs/analyse/regle_gestion.md
  * Chaque garde est testée dans mobile/src/domain/__tests__/rules.test.ts.
  */
 import { canTransition, isModifiable } from './statuts';

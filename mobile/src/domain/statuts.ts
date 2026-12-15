@@ -1,5 +1,5 @@
 /**
- * Cycle de vie d'une intervention — docs/03-uml/05-diagramme-etats-transitions.puml
+ * Cycle de vie d'une intervention — docs/uml/activityDiagram_ThermiaTerrain.png
  * RG01 : « terminee » est final pour le technicien.
  * RG04 : seules les transitions listées sont autorisées.
  */

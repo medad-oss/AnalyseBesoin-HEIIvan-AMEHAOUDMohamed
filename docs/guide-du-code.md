@@ -2,8 +2,6 @@
 
 Ce guide explique comment fonctionne le dépôt, pour quelqu'un qui n'a jamais fait de TypeScript (**comme nous 3**). Il part de ce qui est écrit dans le code (dossiers `mobile/` et `api/`) et le relie au besoin du client et aux règles de gestion.
 
-Il a été rédigé à partir d'une lecture du dépôt, sans lancer l'application ni les tests. Les écrans ont été lus par leur en-tête et par `RecapScreen`, les autres fichiers (services, domaine, store, serveur) plus en détail. Ce qui est incertain est signalé.
-
 ---
 
 ## 1. La vue d'ensemble en un schéma
@@ -39,7 +37,7 @@ Les deux dossiers sont deux programmes séparés.
 
 ## 2. TypeScript en 15 minutes, avec des exemples du dépôt
 
-TypeScript est du JavaScript auquel on ajoute des types. Un type dit quelle forme a une donnée. Le compilateur signale une erreur avant même de lancer l'app (c'est ce que fait `npm run typecheck`).
+TypeScript est du JavaScript auquel on ajoute des types. Un type dit quelle forme a une donnée. Le compilateur signale une erreur avant même de lancer l'app (c'est ce que fait `npm run typecheck`). On dit que TypeScript est un transpileur : il transforme du code avec types en code JavaScript pur, que le téléphone peut exécuter.
 
 ### 2.1 Un type simple et une union
 
@@ -334,53 +332,3 @@ Les numéros ci-dessous sont ceux du **code**. Ils ne correspondent pas toujours
 Quatre fichiers dans `mobile/src/domain/__tests__/` : `file.test.ts`, `photos.test.ts`, `rules.test.ts`, `statuts.test.ts`. Ils ne testent que le domaine (logique pure), pas les écrans ni l'API. Lancement avec `cd mobile && npm test`. `npm run typecheck` lance le compilateur TypeScript sans produire de fichier.
 
 ---
-
-## 7. Écarts et points à vérifier (constatés à la lecture)
-
-1. **Numérotation des règles.** Les commentaires du code et le fichier `regle_gestion.md` n'utilisent pas les mêmes numéros (RG05, RG06, RG07, RG09, RG11, RG14, RG15 notamment). À harmoniser.
-2. **Chemins de documents cités dans le code** (`docs/01-analyse/...`, `docs/03-uml/...`) qui n'existent pas dans le dépôt.
-3. **Client absent depuis « Planifiée ».** Le code et l'API l'autorisent, le document RG02 ne le prévoit que depuis « En route » ou « Sur place ».
-4. **Photos.** Elles sont bloquantes dans `RecapScreen`, mais ni `cloturer` (store) ni l'API ne le revérifient. Un contournement de l'écran passerait. Les commentaires de `validateCloture` mentionnent une « revue client #5 » qui assouplit cette règle, ce qui prête à confusion.
-5. **README.** Nom du technicien T-027 (« Yanis Belkacem » dans le README, « Yanis Berger » dans `db.json`). Le README annonce un script de bout en bout de 18 contrôles, je n'en ai pas trouvé dans `api/scripts/`.
-6. **Non vérifié.** Je n'ai pas exécuté les tests, ni l'API, ni l'application. Les chiffres (29 tests, 6 interventions pour T-018) viennent du README.
-
----
-
-## 8. Pistes de recherche pour aller plus loin
-
-À taper dans un moteur de recherche ou dans la documentation officielle.
-
-**TypeScript**
-- « TypeScript handbook » (everyday types, narrowing, generics, utility types)
-- « union types littéraux », `Partial`, `Pick`, `Record`
-- « tsconfig strict »
-
-**React et React Native**
-- « React hooks useState useEffect useRef useCallback »
-- « React Context API »
-- « React Native core components View Text FlatList StyleSheet »
-- « Expo documentation SDK 58 », « Expo Router vs React Navigation »
-- « React Navigation native stack bottom tabs »
-
-**Hors ligne et synchronisation**
-- « offline-first architecture », « sync queue pattern », « outbox pattern »
-- « idempotency key API » (c'est le rôle de `clientMutationId`)
-- « optimistic UI update »
-- « conflict resolution 409 optimistic locking » (le champ `version`)
-- « NetInfo react native », « AsyncStorage »
-
-**API**
-- « json-server 0.17 custom routes middleware »
-- « HMAC SHA-256 token », « JWT bearer authentication »
-- « HTTP status codes 401 403 404 409 »
-- « REST API design »
-
-**Tests et qualité**
-- « Jest unit testing », « jest-expo »
-- « pure functions testing », « separation of concerns »
-- « cohérence conception code UML » pour relier le diagramme de classes à `models.ts`
-
-**Pour la soutenance du titre CDA**
-- « architecture en couches mobile », « clean architecture domain layer »
-- « RGPD stockage local données personnelles », « minimisation des données »
-- « accessibilité mobile touch target 48dp » (WCAG, Material)

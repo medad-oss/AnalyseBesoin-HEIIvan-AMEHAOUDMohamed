@@ -1,5 +1,5 @@
 /**
- * Stockage local (AsyncStorage) — clés documentées dans docs/03-uml/07-coherence-conception-code.md.
+ * Stockage local (AsyncStorage) — clés documentées dans docs/uml/.
  * Toute écriture passe d'abord par ici (RG09) : l'application est hors-ligne d'abord.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';

@@ -1,5 +1,5 @@
 /**
- * Modèles métier — alignés sur docs/03-uml/04-diagramme-classes.puml
+ * Modèles métier — alignés sur docs/uml/UseCaseDiagram.md
  * Ne contiennent aucune dépendance React Native : testables dans Node.
  */
 
