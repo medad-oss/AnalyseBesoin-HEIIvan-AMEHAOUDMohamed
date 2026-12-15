@@ -1,10 +1,122 @@
 # Thermia Terrain (TH)
 
-Application mobile React Native destinée aux techniciens de Thermia Services, pour remplacer le papier et le téléphone par un suivi numérique des interventions. 
+Application mobile pour les techniciens de **Thermia Services**. Elle remplace le papier et le téléphone par un suivi numérique des interventions, utilisable **sans réseau**.
 
-- --> Le technicien consulte sa journée;--> fait avancer le statut de chaque intervention;--> saisit son compte rendu et ajoute des pièces et des photos;--> fait signer le client (**même sans réseau**);--> puis clôture. 
+> Projet réalisé dans le cadre du titre CDA, en équipe de trois. Le client et son besoin sont fictifs.
 
-- Le back-office des planificateurs est simulé par une API.
+## Ce que fait l'application
+
+Le technicien
+
+1. se connecte et consulte sa journée
+2. fait avancer le statut de chaque intervention (en route, sur place, terminée, client absent)
+3. prend une photo avant et une photo après
+4. rédige son compte rendu et note les pièces utilisées
+5. fait signer le client sur l'écran
+6. clôture l'intervention, même sans réseau. L'envoi se fait tout seul au retour du réseau.
+
+Le back-office des planificateurs est remplacé par une API factice (`api/`).
+
+<!-- TODO ajouter 2 ou 3 captures d'écran de l'app ici (dossier docs/images) -->
+
+## Démarrage rapide
+
+Prérequis : **Node 20+**, npm, l'application **Expo Go** sur le téléphone, et le téléphone sur le même Wi-Fi que l'ordinateur.
+
+**1. Lancer l'API** (premier terminal)
+
+```bash
+cd api
+npm install
+npm start
+```
+
+Vérification : `curl http://127.0.0.1:3000/health`
+
+**2. Lancer l'application** (second terminal)
+
+```bash
+cd mobile
+npm install
+npx expo start
+```
+
+Scanner le QR code avec Expo Go. Si le téléphone ne trouve pas l'API, forcer son adresse.
+
+```bash
+EXPO_PUBLIC_API_URL=http://192.168.1.25:3000 npx expo start
+```
+
+**3. Se connecter** avec un compte de démonstration
+
+| Matricule | Technicien | Code PIN |
+|---|---|---|
+| `T-018` | Daniel Moreau | `1842` |
+| `T-027` | Yanis Berger  | `2718` |
+| `T-004` | Sophie Renard | `4004` |
+| `T-031` | Marc Lefeuvre | `3131` |
+
+<details>
+<summary>Problèmes fréquents</summary>
+
+- **Erreur ERESOLVE à `npm install`** dans `mobile/`. Ajouter `"react-dom": "19.3.0"` (version exacte) dans `package.json`, ou lancer `npm install --legacy-peer-deps`.
+- **Connexion refusée sur le téléphone.** La ligne `Serveur : ...` de l'écran de connexion doit afficher l'adresse de l'ordinateur sur le Wi-Fi (`http://192.168.x.x:3000`), jamais `127.0.0.1` ni `10.0.2.2`.
+- **Émulateur Android.** L'adresse de l'API est `http://10.0.2.2:3000`.
+- **Simulateur iOS.** L'adresse est `http://127.0.0.1:3000`.
+- **Première connexion.** Elle exige le réseau, car le jeton vient de l'API. Ensuite tout reste disponible hors ligne.
+- **Données de démonstration.** Elles sont en mémoire. Redémarrer l'API les remet à zéro. Les dates sont relatives au jour de lancement.
+
+</details>
+
+## Tests
+
+```bash
+cd mobile
+npm run typecheck   # vérification TypeScript
+npm test            # tests unitaires de la logique métier
+```
+
+<!-- TODO indiquer le nombre de tests après une exécution réelle -->
+
+## Documentation
+
+| Dossier | Contenu |
+|---|---|
+| `docs/analyse/` | étape 1, entretien, personas, user stories, règles de gestion |
+| `docs/maquette/` | étape 2, wireframes, charte, maquette haute fidélité (PDF) |
+| `docs/uml/` | étape 3, diagrammes (cas d'utilisation, activité) |
+| `docs/guide-du-code.md` | comment fonctionne le code, pour comprendre et reprendre le projet |
+
+## Organisation du dépôt
+
+```
+README.md
+api/                    API factice (json-server + routes métier), Node.js
+├─ server.js
+├─ db.json              données de démonstration
+└─ scripts/, seed/
+mobile/                 application React Native (Expo), TypeScript
+└─ src/
+   ├─ domain/           règles métier pures et leurs tests
+   ├─ services/         réseau, stockage local, synchronisation, photos, GPS
+   ├─ store/            état global (AppContext)
+   ├─ navigation/       onglets et piles d'écrans
+   ├─ screens/          écrans
+   ├─ components/       composants réutilisables
+   └─ theme/            couleurs, espacements, tailles tactiles
+docs/                   analyse, maquette, UML
+```
+
+## Technologies
+
+| Partie | Outils |
+|---|---|
+| Application | React Native, Expo SDK 58, TypeScript, React Navigation |
+| Stockage local et réseau | AsyncStorage, NetInfo, `fetch` |
+| Capteurs | expo-image-picker (photos), expo-location (position), react-native-signature-canvas (signature) |
+| API factice | Node.js, json-server |
+| Tests | Jest, jest-expo |
+| Maquettes | Figma |
 
 ## Contexte
 
@@ -17,14 +129,14 @@ Aujourd'hui, tout passe par le papier et le téléphone.
 - Les bons sont déposés au bureau le vendredi et ressaisis par l'assistante.
 - Les photos de chantier restent sur les téléphones personnels.
 
-## Problèmes à résoudre
+### Problèmes à résoudre
 
 - Les factures partent avec 10 à 15 jours de retard.
 - Des bons sont perdus ou illisibles.
 - Les clients ne savent pas quand le technicien arrive.
 - Il n'y a aucune trace fiable en cas de litige.
 
-## Besoin exprimé par le client
+### Besoin exprimé par le client
 
 Karim Benali, directeur des opérations, souhaite une application qui permette au technicien de
 
@@ -34,7 +146,7 @@ Karim Benali, directeur des opérations, souhaite une application qui permette a
 - prendre des photos
 - faire signer le client sur l'écran
 
-Contraintes exprimées
+Contraintes
 
 - fonctionnement sans réseau (caves et chaufferies)
 - utilisation simple, si possible avec des gants
@@ -48,19 +160,19 @@ Souhaits secondaires
 
 ## Périmètre du MVP
 
-Dans le périmètre:
+Dans le périmètre
 
 - connexion du technicien
 - liste des interventions du jour et fiche détaillée
-- changement de statut (en route, sur place, terminée, client absent)
+- changement de statut
 - compte rendu et pièces utilisées
 - photos et signature du client
 - mode hors ligne avec synchronisation
 
-Hors du périmètre:
+Hors périmètre
 
 - facturation, gestion des stocks, back-office web, paiement en ligne
-- envoi réel des SMS (appel simulé)
+- envoi réel des SMS (l'appel est simulé)
 
 ## Acteurs
 
@@ -71,87 +183,22 @@ Hors du périmètre:
 | Client | Reçoit le technicien et signe le bon | Non |
 | Système de notification | Prévient le client par SMS | Non |
 
+## Écarts connus entre le besoin et la version actuelle
+
+- Les SMS et e-mails au client sont simulés.
+- Les photos sont envoyées en base64 avec la mutation, l'API ne stocke pas de fichier.
+- Les données de l'API sont en mémoire.
+- TODO le suivi en temps réel pour les planificateurs n'est pas fait (souhait secondaire).
+
+## Avancement
+
+- [x] Étape 1, analyse du besoin
+- [x] Étape 2, maquette
+- [x] Étape 3, diagrammes UML
+- [ ] Étape 4, développement (en cours)
+
 ## Équipe
 
 - Mohamed Amehaoud
 - Imane Aitouhmane
 - Ivan Raphaël Hei
-
-## Organisation du dépôt
-
-```
-README.md                      A LIRE !
-docs/                          étape 1 à étape 3
-├─ analyse/                    étape 1: questions, compte rendu, personas, user stories, règles de gestion
-├─ maquette/                   étape 2: wireframes, charte, lien Figma 
-└─ uml/                        étape 3: sources des diagrammes
-
-```
-## Avancement
-[X] Fait [-] En cours [ ] Pas réalisé
-
-- [x] Étape 1, analyse du besoin
-- [X] Étape 2, maquette
-- [X] Étape 3, diagrammes UML
-- [ ] Étape 4, développement
-
-
-## Démarrage rapide
-
-Prérequis : **Node 20+**, npm, l'application **Expo Go** sur le téléphone (Android ou iOS), et le téléphone sur le même réseau Wi-Fi que l'ordinateur.
-
-### API factice
-
-```bash
-cd api
-npm install
-npm start
-```
-
-L'API écoute sur `http://127.0.0.1:3000` (port modifiable avec `THERMIA_API_PORT`). Elle écoute aussi sur le réseau local (`0.0.0.0`, adresse modifiable avec `THERMIA_API_HOST`) : c'est indispensable pour que le téléphone la joigne. Au démarrage, elle affiche ses adresses locales, par exemple `http://192.168.1.25:3000`. Les dates du jeu de données sont **relatives au jour de lancement** : les interventions sont toujours « aujourd'hui », hier ou demain. Les données sont en mémoire : un redémarrage remet le jeu de démonstration à zéro.
-
-Comptes de démonstration (matricule / code PIN) :
-
-| Matricule | Technicien | Code PIN | Journée |
-| --- | --- | --- | --- |
-| `T-018` | Daniel Moreau | `1842` | 6 interventions aujourd'hui |
-| `T-027` | Yanis Belkacem | `2718` | 3 interventions |
-| `T-004` | Sophie Renard | `4004` | 2 interventions |
-| `T-031` | Marc Lefeuvre | `3131` | 1 intervention |
-
-Vérification rapide : `curl http://127.0.0.1:3000/health`.
-
-### Application mobile
-
-```bash
-cd mobile
-npm install
-npx expo start
-```
-
-Puis scanner le QR code avec Expo Go. L'application déduit l'adresse de l'API depuis le serveur Expo (même machine). Si le téléphone ne la trouve pas, forcer l'URL :
-
-```bash
-EXPO_PUBLIC_API_URL=http://192.168.1.25:3000 npx expo start
-```
-
-Notes :
-- **Émulateur Android** : l'URL par défaut est `http://10.0.2.2:3000`.
-- **iOS Simulator** (macOS) : `http://127.0.0.1:3000`.
-- La **première connexion nécessite le réseau** (le jeton vient de l'API). Ensuite, la journée et les saisies restent disponibles hors ligne.
-- La signature tactile utilise `react-native-signature-canvas`. Sur le **web**, un bouton « signature de démonstration » remplace le pad (pas de WebView).
-- **Connexion refusée sur le téléphone** : la ligne `Serveur : …` en bas de l'écran de connexion doit afficher l'adresse du poste sur le Wi-Fi (`http://192.168.x.x:3000`), jamais `127.0.0.1` ni `10.0.2.2`. Vérifier que l'API tourne et que le téléphone est sur le même réseau, puis forcer l'URL avec `EXPO_PUBLIC_API_URL`.
-
-### Tests
-
-```bash
-cd mobile
-npm run typecheck   # TypeScript strict, 0 erreur
-npm test            # 29 tests unitaires (domaine et file de synchronisation)
-```
-
-Le parcours complet de l'API (connexion, journées, règles de gestion, idempotence, clôture) a été vérifié avec un script de bout en bout (18 contrôles) : voir la section « Ce qui a été vérifié ».
-
----
-
-
